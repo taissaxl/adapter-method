@@ -1,0 +1,45 @@
+@startuml
+
+!theme plain
+
+interface IPorte {
+    + getPorte() : String
+    + setPorte(porte : String) : void
+}
+
+class Porte {
+    - descricao : String
+    + getPorte() : String
+    + setPorte(porte : String) : void
+}
+
+class Pet {
+    - porte : IPorte
+    - persistencia : PorteAdapter
+    + Pet()
+    + setPorte(conceito : String) : void
+    + getPorte() : String
+    + getPeso() : float
+}
+
+class Peso {
+    - valor : float
+    + getPeso() : float
+    + setPeso(valor : float) : void
+}
+
+class PorteAdapter {
+    - porteConceito : IPorte
+    + PorteAdapter(porteConceito : IPorte)
+    + recuperarPorte() : String
+    + salvarPorte() : void
+}
+
+IPorte <|-- Porte
+Peso <|-- PorteAdapter
+
+Pet -> "1" IPorte
+Pet --> "1" PorteAdapter
+IPorte "1" <-- PorteAdapter
+
+@enduml
